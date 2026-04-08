@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analysis Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+width:900px;
+padding:40px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border-radius:15px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.score{
+text-align:center;
+font-size:28px;
+margin-bottom:40px;
+font-weight:600;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.box{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:10px;
+}
+
+.box h3{
+margin-bottom:15px;
+}
+
+ul{
+padding-left:20px;
+line-height:1.8;
+}
+
+.back{
+text-align:center;
+margin-top:30px;
+}
+
+a{
+color:white;
+text-decoration:none;
+background:#ff7a18;
+padding:10px 25px;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="score">
+ATS Score: {{score}}%
+</div>
+
+<div class="grid">
+
+<div class="box">
+<h3>Matched Skills</h3>
+<ul>
+{% for skill in matched %}
+<li>{{skill}}</li>
+{% endfor %}
+</ul>
+</div>
+
+<div class="box">
+<h3>Missing Skills</h3>
+<ul>
+{% for skill in missing %}
+<li>{{skill}}</li>
+{% endfor %}
+</ul>
+</div>
+
+<div class="box">
+<h3>Suggestions</h3>
+<ul>
+{% for s in suggestions %}
+<li>{{s}}</li>
+{% endfor %}
+</ul>
+</div>
+
+</div>
+
+<div class="back">
+<br>
+<a href="/">Analyze Another Resume</a>
+</div>
+
+</div>
+
+</body>
+</html>

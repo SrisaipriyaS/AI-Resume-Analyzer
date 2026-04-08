@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Analyzer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#141e30,#243b55);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+width:1000px;
+padding:50px;
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+text-align:center;
+margin-bottom:40px;
+font-weight:600;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:start;
+}
+
+.section h3{
+margin-bottom:15px;
+font-weight:500;
+}
+
+.upload-box{
+border:2px dashed rgba(255,255,255,0.3);
+padding:40px;
+border-radius:10px;
+text-align:center;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:15px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:14px;
+resize:none;
+}
+
+.center-button{
+text-align:center;
+margin-top:40px;
+}
+
+button{
+background:#ff7a18;
+border:none;
+padding:14px 60px;
+border-radius:8px;
+font-size:16px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff5200;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Resume Analyzer</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="grid">
+
+<div class="section">
+
+<h3>Upload Your Resume</h3>
+
+<div class="upload-box">
+<input type="file" name="resume" required>
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Paste Job Description</h3>
+
+<textarea name="jobdesc" placeholder="Paste job description here..." required></textarea>
+
+</div>
+
+</div>
+
+<div class="center-button">
+<button type="submit">Analyze Resume</button>
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>
